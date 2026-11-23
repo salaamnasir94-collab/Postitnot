@@ -1,0 +1,401 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* Rage room animations */
+@keyframes rage-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+.rage-pulse {
+  animation: rage-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes rage-fire-flicker {
+  0%, 100% { opacity: 0.7; transform: scaleY(1); }
+  50% { opacity: 0.9; transform: scaleY(1.15); }
+}
+.rage-fire-flicker {
+  animation: rage-fire-flicker 0.15s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes rage-fire-burst {
+  0% { opacity: 0.9; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+  100% { opacity: 0.3; transform: scaleY(0.8); }
+}
+.rage-fire-burst {
+  animation: rage-fire-burst 0.4s ease-out forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes rage-explosion {
+  0% { opacity: 1; transform: scale(0.2); }
+  60% { opacity: 0.9; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.rage-explosion {
+  animation: rage-explosion 0.5s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes rage-muzzle {
+  0% { opacity: 0.9; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+.rage-muzzle {
+  animation: rage-muzzle 0.2s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes rage-slash {
+  0% { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.2); }
+}
+.rage-slash {
+  animation: rage-slash 0.3s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes rage-avatar-appear {
+  0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.9); }
+}
+.rage-avatar-appear {
+  animation: rage-avatar-appear 1.2s ease-in-out forwards;
+}
+
+@keyframes rage-avatar-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-6px) rotate(-3deg); }
+  75% { transform: translateX(6px) rotate(3deg); }
+}
+.rage-avatar {
+  animation: rage-avatar-shake 0.15s ease-in-out infinite;
+}
+
+@keyframes rage-mosh-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-12px) rotate(-5deg); }
+  50% { transform: translateY(4px) rotate(0deg); }
+  75% { transform: translateY(-8px) rotate(5deg); }
+}
+.rage-mosh {
+  animation: rage-mosh-bounce 0.3s ease-in-out infinite;
+}
+
+/* Crowd cheer animations */
+@keyframes crowd-jump {
+  0%, 100% { transform: translateY(0) scale(var(--crowd-scale, 1)); }
+  30% { transform: translateY(-24px) scale(var(--crowd-scale, 1)); }
+  50% { transform: translateY(0) scale(var(--crowd-scale, 1)); }
+  70% { transform: translateY(-14px) scale(var(--crowd-scale, 1)); }
+}
+.crowd-jump {
+  animation: crowd-jump 0.55s ease-in-out infinite;
+}
+
+@keyframes crowd-wave {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-8px); }
+}
+.crowd-wave {
+  animation: crowd-wave 0.45s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes crowd-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-12px) rotate(-3deg); }
+  60% { transform: translateY(-4px) rotate(3deg); }
+}
+.crowd-bounce {
+  animation: crowd-bounce 0.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes crowd-arm-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-35deg); }
+}
+.crowd-arm-left {
+  animation: crowd-arm-left 0.4s ease-in-out infinite;
+  transform-origin: 20px 48px;
+}
+
+@keyframes crowd-arm-right {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(35deg); }
+}
+.crowd-arm-right {
+  animation: crowd-arm-right 0.4s ease-in-out infinite;
+  transform-origin: 40px 48px;
+}
+
+@keyframes cooldown-breathe {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(0.85); }
+}
+.cooldown-breathe {
+  animation: cooldown-breathe 4s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Weapon sprite: recoil, muzzle flash, projectiles */
+@keyframes weapon-recoil {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(-6px, 3px) rotate(-2deg); }
+  100% { transform: translate(0, 0); }
+}
+.weapon-recoil {
+  animation: weapon-recoil 0.25s ease-out;
+}
+
+/* Straight backward piston of the gun + hand on fire — no sideways tilt */
+@keyframes gun-kickback {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(12px); }
+  100% { transform: translateY(0); }
+}
+.gun-kickback {
+  transform-origin: 50% 100%;
+  animation: gun-kickback 0.28s cubic-bezier(0.2, 0.7, 0.35, 1);
+}
+
+@keyframes weapon-flash {
+  0% { opacity: 0; transform: scale(0.4); }
+  25% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(0.7); }
+}
+.weapon-flash {
+  animation: weapon-flash 0.28s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes weapon-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50% { filter: drop-shadow(0 0 12px currentColor); }
+}
+.weapon-glow {
+  animation: weapon-glow 0.6s ease-in-out infinite;
+}
+
+@keyframes projectile-fast {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(60px, -160px) scale(0.4); opacity: 0; }
+}
+.projectile-fast {
+  animation: projectile-fast 0.28s ease-out forwards;
+}
+
+@keyframes projectile-bullet {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(50px, -140px); opacity: 0; }
+}
+.projectile-bullet {
+  animation: projectile-bullet 0.22s linear forwards;
+}
+
+@keyframes projectile-slow {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(40px, -180px) scale(0.6); opacity: 0; }
+}
+.projectile-slow {
+  animation: projectile-slow 0.45s ease-in forwards;
+}
+
+@keyframes projectile-lob {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  50% { transform: translate(30px, -120px) rotate(180deg); opacity: 1; }
+  100% { transform: translate(70px, -40px) rotate(360deg); opacity: 0; }
+}
+.projectile-lob {
+  animation: projectile-lob 0.6s ease-in forwards;
+}
+
+@keyframes projectile-flame {
+  0% { transform: translate(0, 0) scaleX(0.6); opacity: 0.9; }
+  100% { transform: translate(70px, -170px) scaleX(1.6); opacity: 0; }
+}
+.projectile-flame {
+  animation: projectile-flame 0.4s ease-out forwards;
+}
+
+@keyframes projectile-stab {
+  0% { transform: translate(0, 0) rotate(45deg); opacity: 1; }
+  60% { transform: translate(46px, -150px) rotate(45deg); opacity: 1; }
+  100% { transform: translate(50px, -160px) rotate(45deg); opacity: 0; }
+}
+.projectile-stab {
+  animation: projectile-stab 0.3s ease-out forwards;
+}
+
+@keyframes projectile-laser {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(60px, -190px); opacity: 0; }
+}
+.projectile-laser {
+  animation: projectile-laser 0.25s linear forwards;
+}
+
+/* VOID watermark screen capture protection */
+@keyframes void-appear {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.void-overlay {
+  animation: void-appear 0.4s ease-out;
+}
+
+/* Rage Journal burning effect */
+@keyframes journal-burn-glow {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+.journal-burn-glow {
+  animation: journal-burn-glow 2.2s ease-in forwards;
+}
+
+@keyframes journal-burn-edge {
+  0% { transform: translateY(40px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-260px); opacity: 0; }
+}
+.journal-burning {
+  animation: journal-fade 2.2s ease-in forwards;
+}
+@keyframes journal-fade {
+  0% { filter: brightness(1); opacity: 1; }
+  70% { filter: brightness(1.6) sepia(0.5); opacity: 0.85; }
+  100% { filter: brightness(0.4); opacity: 0.1; }
+}
+.journal-burn-edge {
+  background: linear-gradient(to top, #ff6a00 0%, #ffb340 25%, transparent 90%);
+  filter: blur(6px);
+  animation: journal-burn-edge 2.2s ease-in forwards;
+}
+
+/* Ash wisp rising from the pile */
+@keyframes ash-wisp {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.5; }
+  100% { transform: translateY(-46px) scale(1.6); opacity: 0; }
+}
+
+/* Mosh pit punch/stomp cycles */
+@keyframes mosh-punch-0 {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  40% { transform: translateY(-10px) rotate(3deg) translateX(4px); }
+}
+@keyframes mosh-punch-1 {
+  0%, 100% { transform: translateY(0) rotate(2deg) translateX(-3px); }
+  40% { transform: translateY(-14px) rotate(-4deg); }
+}
+@keyframes mosh-punch-2 {
+  0%, 100% { transform: translateY(-2px) scale(1, 0.96); }
+  35% { transform: translateY(-18px) scale(0.94, 1.06); }
+  75% { transform: translateY(0) scale(1.04, 0.94); }
+}
+.mosh-punch-0 { animation: mosh-punch-0 0.5s ease-in-out infinite; }
+.mosh-punch-1 { animation: mosh-punch-1 0.55s ease-in-out infinite; }
+.mosh-punch-2 { animation: mosh-punch-2 0.6s ease-in-out infinite; }
+
+/* Debris flying during the mosh */
+@keyframes debris-fly {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(120px) rotate(220deg); opacity: 0; }
+}
+
+/* Slap hands swinging in */
+@keyframes slap-swing {
+  0% { transform: translate(34px, -10px) rotate(30deg); opacity: 0.4; }
+  55% { transform: translate(0, 4px) rotate(-6deg); opacity: 1; }
+  100% { transform: translate(-6px, 8px) rotate(-14deg); opacity: 0.9; }
+}
+.rage-slap-swing { animation: slap-swing 0.45s ease-out forwards; transform-origin: 20% 90%; }
+
+/* Spit loogie arcing onto the post */
+@keyframes spit-fly {
+  0% { transform: translate(-140px, -90px) scale(0.5); opacity: 0.9; }
+  70% { opacity: 1; }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+.spit-fly { animation: spit-fly 0.5s cubic-bezier(0.2, 0.6, 0.4, 1) forwards; }
+
+/* Spit slowly sliding down the post leaving residue */
+@keyframes spit-slide {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(150px); }
+}
+.spit-slide { animation: spit-slide 7s linear forwards; }
+
+/* Bullet streak racing from muzzle to impact */
+@keyframes bullet-streak {
+  0% { opacity: 0; transform: translateX(0) scaleX(0.1); }
+  15% { opacity: 1; transform: translateX(0) scaleX(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.bullet-streak { animation: bullet-streak 0.22s linear forwards; }
+
+/* Lobbed projectile arcing from the thrower to the tapped point */
+@keyframes lob-arc {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.9; }
+  50% { transform: translate(calc(var(--arc-dx) * 0.5), calc(var(--arc-dy) * 0.5 - 70px)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--arc-dx), var(--arc-dy)) scale(1.05); opacity: 1; }
+}
+.lob-arc { animation: lob-arc 0.55s cubic-bezier(0.3, 0.5, 0.6, 1) forwards; }
+
+/* Grenade pin flying off */
+@keyframes pin-fly {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(26px, -30px) rotate(160deg); opacity: 0; }
+}
+.pin-fly { animation: pin-fly 0.3s ease-out forwards; }
+
+/* Shooting-range target trolley sliding forward on rails */
+@keyframes target-slide {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(0) scale(1.55); }
+}
+.target-slide { transition: transform 1.6s cubic-bezier(0.3, 0, 0.25, 1); }
+
+/* Shattered post piece: tumble, spin, and drop to the floor */
+@keyframes piece-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.95; }
+  100% {
+    transform: translate(var(--piece-dx), var(--piece-fall)) rotate(var(--piece-rot));
+    opacity: 0.9;
+  }
+}

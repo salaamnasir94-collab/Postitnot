@@ -1,0 +1,11 @@
+[functions.create-checkout]
+verify_jwt = false
+entrypoint = "./functions/create-checkout/index.ts"
+
+[functions.stripe-webhook]
+verify_jwt = false
+entrypoint = "./functions/stripe-webhook/index.ts"
+
+[functions.verify-checkout]
+verify_jwt = false
+entrypoint = "./functions/verify-checkout/index.ts"

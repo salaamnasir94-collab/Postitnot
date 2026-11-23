@@ -1,0 +1,17 @@
+{
+  "projectId": "71518280",
+  "functions": {
+    "create-checkout": {
+      "hasChanged": false,
+      "hash": "e131393972d6a9648e4e6afeef62cfb3d1be82c7f03d5a5b9eb7e31a13db2671"
+    },
+    "stripe-webhook": {
+      "hasChanged": false,
+      "hash": "bce2075f22c918fb0ceb1aa162cadcd7485019a7f162e469c6a7222040192373"
+    },
+    "verify-checkout": {
+      "hasChanged": false,
+      "hash": "95a2e1431124580170241f93be0905de4b9bd7217cd0ceb20ac1d9bbe3984a47"
+    }
+  }
+}
